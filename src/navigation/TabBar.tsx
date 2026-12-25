@@ -1,4 +1,7 @@
 import type { ReactNode } from "react";
+import type { Household } from "../api/households-api";
+import { useWideWindow } from "../components/useWideWindow";
+import { HouseholdPeople } from "../households/HouseholdPeople";
 
 export const Tab = {
   Home: "home",
@@ -41,12 +44,21 @@ const TAB_LABELS: Record<Tab, string> = {
 interface TabBarProps {
   currentTab: Tab;
   onSelect: (tab: Tab) => void;
+  household: Household;
+  onOpenSettings: () => void;
 }
 
 // The four tabs, within thumb reach; nothing joins as a disabled placeholder.
-export function TabBar({ currentTab, onSelect }: TabBarProps) {
+// As a rail on a computer they sit between the logo and who lives here.
+export function TabBar({ currentTab, onSelect, household, onOpenSettings }: TabBarProps) {
+  const isWide = useWideWindow();
   return (
     <nav className="tab-bar" aria-label="Main">
+      {isWide && (
+        <svg className="tab-bar__brand" viewBox="0 0 24 24" aria-hidden="true">
+          {TAB_ICON_PATHS[Tab.Home]}
+        </svg>
+      )}
       {Object.values(Tab).map((tab) => (
         <button
           key={tab}
@@ -61,6 +73,11 @@ export function TabBar({ currentTab, onSelect }: TabBarProps) {
           {TAB_LABELS[tab]}
         </button>
       ))}
+      {isWide && (
+        <div className="tab-bar__foot">
+          <HouseholdPeople household={household} onOpenSettings={onOpenSettings} />
+        </div>
+      )}
     </nav>
   );
 }

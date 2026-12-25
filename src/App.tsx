@@ -68,6 +68,11 @@ export function App() {
     setOpensMealsOnShopping(false);
     setCurrentTab(tab);
   };
+  // From the rail Settings is reachable on every tab; it opens over Home.
+  const openSettings = () => {
+    openTab(Tab.Home);
+    setIsSettingsOpen(true);
+  };
   const openShoppingList = () => {
     openTab(Tab.Meals);
     setOpensMealsOnShopping(true);
@@ -186,7 +191,7 @@ export function App() {
 
       {state.status === "ready" && currentTab === Tab.Meals && <MealsView household={state.household} startOnShopping={opensMealsOnShopping} />}
 
-      {state.status === "ready" && <TabBar currentTab={currentTab} onSelect={openTab} />}
+      {state.status === "ready" && <TabBar currentTab={currentTab} onSelect={openTab} household={state.household} onOpenSettings={openSettings} />}
     </main>
   );
 }
