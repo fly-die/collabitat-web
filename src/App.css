@@ -1834,17 +1834,34 @@ select.text-input {
     grid-column: 1 / -1;
   }
 
-  .chores > .chores__group {
-    grid-column: auto;
+  /* Chores: adding one sits at the end of the title's line, the lists run down the left, the turns beside them. */
+  .chores > .eyebrow,
+  .chores > .page-title {
+    grid-column: 1;
   }
 
   .chores > .money__add {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    align-self: end;
+    justify-self: end;
     width: auto;
-    min-width: 20rem;
-    justify-self: start;
+    min-width: 12rem;
+    margin: 0 0 var(--space-2);
   }
 
-  .chores > .chores__group .section-title {
+  .chores__body:has(> .turns) {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: start;
+    column-gap: 3rem;
+  }
+
+  .chores__body:not(:has(> .turns)) {
+    max-width: 56rem;
+  }
+
+  .chores__body .section-title {
     margin-top: var(--space-6);
   }
 
@@ -2643,6 +2660,45 @@ select.text-input {
 .next-days__dinner:hover,
 .next-days__item:hover {
   text-decoration: underline;
+}
+
+/* Chores on a computer: how the turns go on, next to the lists. */
+.turns__chore {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.turns__chore:last-child {
+  border-bottom: 0;
+}
+
+.turns__title {
+  font-weight: 700;
+}
+
+.turns__order {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-ink-muted);
+  font-size: var(--font-size-small);
+}
+
+.turns__order > li + li::before {
+  content: "\2192";
+  margin-right: var(--space-1);
+}
+
+.turns__now {
+  color: var(--color-ink);
+  font-weight: 700;
 }
 
 /* Wide windows with nothing left to set up: my day next to the notes, then the week across. */

@@ -5,9 +5,11 @@ import type { NewTask, Task } from "../api/tasks-api";
 import { Sheet } from "../components/Sheet";
 import { UndoBar } from "../components/UndoBar";
 import { useUndoable } from "../components/useUndoable";
+import { useWideWindow } from "../components/useWideWindow";
 import { formatDay } from "../money/money-format";
 import { AddChoreScreen } from "./AddChoreScreen";
 import { ChoreRow } from "./ChoreRow";
+import { TurnsCard } from "./TurnsCard";
 import { daysUntil, describeDue, describeInterval, plural } from "./chore-format";
 import { useChores } from "./useChores";
 
@@ -34,6 +36,7 @@ export function ChoresView({ household }: ChoresViewProps) {
   const [screen, setScreen] = useState<ChoresScreen>({ name: "overview" });
   const { undoable, offerUndo, takeUndo, dismissUndo } = useUndoable();
   const [error, setError] = useState<string>();
+  const isWide = useWideWindow();
   const me = household.currentMemberId;
   const backToOverview = () => setScreen({ name: "overview" });
   const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
@@ -194,8 +197,14 @@ export function ChoresView({ household }: ChoresViewProps) {
       {tasks.length === 0 && (
         <p className="empty-state">No chores yet.</p>
       )}
-      {due.length > 0 && choreList("Due", due)}
-      {later.length > 0 && choreList("Later", later)}
+      <div className="chores__body">
+        <div className="chores__lists">
+          {due.length > 0 && choreList("Due", due)}
+          {later.length > 0 && choreList("Later", later)}
+        </div>
+        {/* A computer has the room to show how the turns go on. */}
+        {isWide && <TurnsCard household={household} tasks={tasks} />}
+      </div>
 
       {undoable && (
         <UndoBar
