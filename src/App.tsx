@@ -167,6 +167,7 @@ export function App() {
                     household={state.household}
                     onOpenChores={() => openTab(Tab.Chores)}
                     onOpenCalendar={() => setIsCalendarOpen(true)}
+                    onOpenMeals={() => openTab(Tab.Meals)}
                     aroundSlot={aroundSlot}
                     comingUpSlot={comingUpSlot}
                   />

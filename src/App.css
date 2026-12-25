@@ -2530,3 +2530,161 @@ select.text-input {
     white-space: nowrap;
   }
 }
+
+/* Home on a computer: the next seven days side by side, each with its dinner, chores and dates. */
+.next-days__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-3);
+}
+
+.next-days__head .section-title {
+  margin: 0;
+}
+
+.next-days__days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.next-days__day {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-2);
+  min-height: 11rem;
+  padding: var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+}
+
+.next-days__day--today {
+  border-color: var(--color-accent);
+  box-shadow: inset 0 3px 0 var(--color-accent);
+}
+
+.next-days__date {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-size: var(--font-size-small);
+  font-weight: 700;
+}
+
+.next-days__day--today .next-days__date {
+  color: var(--color-accent);
+}
+
+.next-days__number {
+  color: var(--color-ink);
+  font-size: 1.625rem;
+  line-height: 1;
+}
+
+.next-days__label {
+  margin: var(--space-1) 0 0;
+  color: var(--color-ink-muted);
+  font-size: 0.8125rem;
+}
+
+.next-days__dinner,
+.next-days__item {
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.next-days__dinner {
+  margin-top: calc(-1 * var(--space-2));
+  padding: var(--space-1) 0;
+  background: none;
+  font-weight: 700;
+}
+
+.next-days__dinner--open {
+  color: var(--color-ink-muted);
+  font-weight: 400;
+}
+
+.next-days__item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border-radius: var(--radius);
+  background: var(--color-done);
+  font-size: var(--font-size-small);
+  font-weight: 700;
+}
+
+.next-days__item .avatar {
+  flex: none;
+}
+
+.next-days__time {
+  flex: none;
+  color: var(--color-ink-muted);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.next-days__dinner:hover,
+.next-days__item:hover {
+  text-decoration: underline;
+}
+
+/* Wide windows with nothing left to set up: my day next to the notes, then the week across. */
+@media (min-width: 72rem) {
+  .household:has(> .household__aside:empty) .home {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-6) var(--space-8);
+  }
+
+  .household:has(> .household__aside:empty) .home__cards {
+    display: contents;
+  }
+
+  .household:has(> .household__aside:empty) .your-day {
+    grid-row: 1;
+    grid-column: 1;
+  }
+
+  /* Around the flat, when a flatmate has something due. */
+  .household:has(> .household__aside:empty) .home__slot:first-child {
+    grid-row: 2;
+    grid-column: 1;
+  }
+
+  .household:has(> .household__aside:empty) .home__slot:empty {
+    display: none;
+  }
+
+  /* The next seven days. */
+  .household:has(> .household__aside:empty) .home__slot:nth-child(2) {
+    grid-row: 3;
+    grid-column: 1 / -1;
+  }
+
+  .household:has(> .household__aside:empty) .home__cards > .notes {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+  }
+
+  .household:has(> .household__aside:empty) .home__cards > .notes .section-title {
+    margin-top: 0;
+  }
+}

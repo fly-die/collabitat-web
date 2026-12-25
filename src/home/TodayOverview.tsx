@@ -5,11 +5,13 @@ import type { Household } from "../api/households-api";
 import type { Task } from "../api/tasks-api";
 import { UndoBar } from "../components/UndoBar";
 import { useUndoable } from "../components/useUndoable";
+import { useWideWindow } from "../components/useWideWindow";
 import { ChoreRow } from "../chores/ChoreRow";
 import { daysUntil } from "../chores/chore-format";
 import { useChores } from "../chores/useChores";
 import { AroundTheFlat } from "./AroundTheFlat";
 import { ComingUp } from "./ComingUp";
+import { NextDays } from "./NextDays";
 
 const COMING_UP_WITHIN_DAYS = 7;
 const COMING_UP_LIMIT = 3;
@@ -18,6 +20,7 @@ interface TodayOverviewProps {
   household: Household;
   onOpenChores: () => void;
   onOpenCalendar: () => void;
+  onOpenMeals: () => void;
   // Flatmates' due chores and what's coming up are cards of their own on Home, outside the block for my day.
   aroundSlot: HTMLElement | null;
   comingUpSlot: HTMLElement | null;
@@ -26,8 +29,9 @@ interface TodayOverviewProps {
 // The top of Home: what I need to do today. Flatmates' due chores and the next week's chores and dates
 // go to their own cards.
 // While chores load or the server is unreachable it stays out of the way; the Chores tab explains.
-export function TodayOverview({ household, onOpenChores, onOpenCalendar, aroundSlot, comingUpSlot }: TodayOverviewProps) {
+export function TodayOverview({ household, onOpenChores, onOpenCalendar, onOpenMeals, aroundSlot, comingUpSlot }: TodayOverviewProps) {
   const { state, completeChore } = useChores();
+  const isWide = useWideWindow();
   const { undoable, offerUndo, takeUndo, dismissUndo } = useUndoable();
   const [error, setError] = useState<string>();
 
@@ -62,7 +66,18 @@ export function TodayOverview({ household, onOpenChores, onOpenCalendar, aroundS
   const comingUpSection =
     comingUpSlot &&
     createPortal(
-      <ComingUp household={household} chores={comingUp} onOpenChores={onOpenChores} onOpenCalendar={onOpenCalendar} />,
+      // A computer has the room for the week side by side; a phone gets the short list.
+      isWide ? (
+        <NextDays
+          household={household}
+          tasks={state.tasks}
+          onOpenChores={onOpenChores}
+          onOpenCalendar={onOpenCalendar}
+          onOpenMeals={onOpenMeals}
+        />
+      ) : (
+        <ComingUp household={household} chores={comingUp} onOpenChores={onOpenChores} onOpenCalendar={onOpenCalendar} />
+      ),
       comingUpSlot,
     );
 
