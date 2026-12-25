@@ -2744,3 +2744,59 @@ select.text-input {
     margin-top: 0;
   }
 }
+
+/* Wide windows: the week of meals runs across as seven days, the shopping list keeps a narrow column. */
+@media (min-width: 80rem) {
+  .meals {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+    column-gap: var(--space-8);
+  }
+
+  .meals__week {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: var(--space-2);
+    border: 0;
+    border-radius: 0;
+    background: none;
+    overflow: visible;
+  }
+
+  .meals__week > .panel__row,
+  .meals__week > .panel__row:last-child {
+    align-items: stretch;
+    min-height: 10rem;
+    padding: 0;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-panel);
+    overflow: hidden;
+  }
+
+  .meals__week > .panel__row:not(.meals__today) {
+    background: var(--color-surface);
+  }
+
+  .meals__week > .meals__today {
+    border-color: var(--color-brand);
+  }
+
+  .meals__week .chore__open {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: var(--space-2);
+    margin: 0;
+    padding: var(--space-3);
+  }
+
+  .meals__week .chore__title,
+  .meals__week .meals__empty {
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+
+  .meals__week .meals__today .chore__title,
+  .meals__week .meals__today .meals__empty {
+    font-size: var(--font-size-body);
+  }
+}
